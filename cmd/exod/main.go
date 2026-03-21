@@ -71,6 +71,7 @@ func main() {
 
 	grpcServer := grpc.NewServer()
 	pb.RegisterArtifactServiceServer(grpcServer, server.NewArtifactServer(database, blobStore))
+	pb.RegisterKnowledgeGraphServiceServer(grpcServer, server.NewKGServer(database))
 
 	// Graceful shutdown on SIGINT/SIGTERM.
 	sigCh := make(chan os.Signal, 1)

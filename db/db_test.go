@@ -197,7 +197,7 @@ func TestSchemaVersion(t *testing.T) {
 	if err != nil {
 		t.Fatalf("getCurrentVersion failed: %v", err)
 	}
-	if version != 1 {
-		t.Fatalf("expected schema version 1, got %d", version)
+	if version < 1 {
+		t.Fatalf("expected schema version >= 1, got %d", version)
 	}
 }
