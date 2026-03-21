@@ -46,7 +46,19 @@ Tracks implementation progress against the phases in `PROJECT_PLAN.md`.
 - `proto/exo/v1/*.pb.go` (generated)
 - `server/server.go`, `server/server_test.go`
 
-## Phase 3: CLI Tools — NOT STARTED
+## Phase 3: CLI Tools — COMPLETE
+
+**Deliverables:**
+- [x] `exod` server binary: gRPC daemon with startup, graceful shutdown (SIGINT/SIGTERM), auto-migration, flag-based configuration (`-listen`, `-base`, `-version`)
+- [x] `exo` CLI binary: `import` (YAML artifacts), `tag add/list`, `cat add/list`, `search tag`
+- [x] YAML import parser in CLI (converts to proto messages for gRPC transport)
+- [x] Environment variable support (`EXO_ADDR` for server address)
+- [x] Makefile `build` target produces both binaries in `bin/`
+- [x] Version injection via `-ldflags`
+
+**Files created:**
+- `cmd/exod/main.go`
+- `cmd/exo/main.go`, `cmd/exo/yaml.go`
 
 ## Phase 4: Knowledge Graph — NOT STARTED
 
