@@ -1,0 +1,157 @@
+syntax = "proto3";
+
+package exo.v1;
+
+option go_package = "git.wntrmute.dev/kyle/exo/proto/exo/v1;exov1";
+
+import "exo/v1/common.proto";
+
+// Publisher represents a publishing entity.
+message Publisher {
+  string id = 1;
+  string name = 2;
+  string address = 3;
+}
+
+// Citation holds bibliographic information.
+message Citation {
+  string id = 1;
+  string doi = 2;
+  string title = 3;
+  int32 year = 4;
+  string published = 5; // ISO 8601 UTC
+  repeated string authors = 6;
+  Publisher publisher = 7;
+  string source = 8;
+  string abstract = 9;
+  repeated MetadataEntry metadata = 10;
+}
+
+// BlobRef is a reference to content in the blob store.
+message BlobRef {
+  string snapshot_id = 1;
+  string id = 2; // SHA256 hash
+  string format = 3; // MIME type
+}
+
+// Snapshot represents content at a specific point in time.
+message Snapshot {
+  string artifact_id = 1;
+  string id = 2;
+  int64 stored_at = 3;
+  string datetime = 4; // ISO 8601 UTC
+  Citation citation = 5;
+  string source = 6;
+  repeated BlobRef blobs = 7;
+  repeated MetadataEntry metadata = 8;
+}
+
+// Artifact is the top-level container for a knowledge source.
+message Artifact {
+  string id = 1;
+  string type = 2;
+  Citation citation = 3;
+  string latest = 4; // ISO 8601 UTC
+  repeated Snapshot snapshots = 5;
+  repeated string tags = 6;
+  repeated string categories = 7;
+  repeated MetadataEntry metadata = 8;
+}
+
+// --- Service messages ---
+
+message CreateArtifactRequest {
+  Artifact artifact = 1;
+}
+
+message CreateArtifactResponse {
+  string id = 1;
+}
+
+message GetArtifactRequest {
+  string id = 1;
+}
+
+message GetArtifactResponse {
+  Artifact artifact = 1;
+}
+
+message DeleteArtifactRequest {
+  string id = 1;
+}
+
+message DeleteArtifactResponse {}
+
+message StoreBlobRequest {
+  string snapshot_id = 1;
+  string format = 2; // MIME type
+  bytes data = 3;
+}
+
+message StoreBlobResponse {
+  string id = 1; // SHA256 hash
+}
+
+message GetBlobRequest {
+  string id = 1; // SHA256 hash
+}
+
+message GetBlobResponse {
+  bytes data = 1;
+  string format = 2;
+}
+
+message ListTagsRequest {}
+
+message ListTagsResponse {
+  repeated string tags = 1;
+}
+
+message CreateTagRequest {
+  string tag = 1;
+}
+
+message CreateTagResponse {}
+
+message ListCategoriesRequest {}
+
+message ListCategoriesResponse {
+  repeated string categories = 1;
+}
+
+message CreateCategoryRequest {
+  string category = 1;
+}
+
+message CreateCategoryResponse {}
+
+message SearchByTagRequest {
+  string tag = 1;
+}
+
+message SearchByTagResponse {
+  repeated string artifact_ids = 1;
+}
+
+// ArtifactService provides CRUD operations for the artifact repository.
+service ArtifactService {
+  // Artifacts
+  rpc CreateArtifact(CreateArtifactRequest) returns (CreateArtifactResponse);
+  rpc GetArtifact(GetArtifactRequest) returns (GetArtifactResponse);
+  rpc DeleteArtifact(DeleteArtifactRequest) returns (DeleteArtifactResponse);
+
+  // Blobs
+  rpc StoreBlob(StoreBlobRequest) returns (StoreBlobResponse);
+  rpc GetBlob(GetBlobRequest) returns (GetBlobResponse);
+
+  // Tags
+  rpc ListTags(ListTagsRequest) returns (ListTagsResponse);
+  rpc CreateTag(CreateTagRequest) returns (CreateTagResponse);
+
+  // Categories
+  rpc ListCategories(ListCategoriesRequest) returns (ListCategoriesResponse);
+  rpc CreateCategory(CreateCategoryRequest) returns (CreateCategoryResponse);
+
+  // Search
+  rpc SearchByTag(SearchByTagRequest) returns (SearchByTagResponse);
+}
