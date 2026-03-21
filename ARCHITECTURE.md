@@ -38,9 +38,9 @@ Core formula: **artifacts + notes + graph structure = exocortex**
 
 Remote access:
 ┌────────┐   HTTPS   ┌─────────────────────┐  Tailscale  ┌──────┐
-│ Mobile │──────────►│  Reverse Proxy       │────────────►│ exod │
-│ Device │           │  (TLS + basic auth)  │             │      │
-└────────┘           └─────────────────────┘              └──────┘
+│ Mobile │──────────►│  Reverse Proxy      │────────────►│ exod │
+│ Device │           │  (TLS + basic auth) │             │      │
+└────────┘           └─────────────────────┘             └──────┘
 ```
 
 Three runtime components exist:
@@ -395,7 +395,7 @@ A single Kotlin desktop application handles both artifact management and knowled
 │  Outline     │  • Note editor (cell-based)                  │
 │  View        │  • Artifact detail (citation, snapshots)     │
 │              │  • Search results                            │
-│              │  • Catalog (items needing attention)          │
+│              │  • Catalog (items needing attention)         │
 │              │                                              │
 ├──────────────┴──────────────────────────────────────────────┤
 │  [Graph View toggle]                                        │
