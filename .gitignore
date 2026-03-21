@@ -1,3 +1,6 @@
 /ark
 *.db
 bin/
+desktop/.gradle/
+desktop/build/
+desktop/.kotlin/

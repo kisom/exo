@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package exo.v1;
+
+option go_package = "git.wntrmute.dev/kyle/exo/proto/exo/v1;exov1";
+
+// Value is a typed key-value entry.
+message Value {
+  string contents = 1;
+  string type = 2;
+}
+
+// MetadataEntry is a single key-value metadata pair.
+message MetadataEntry {
+  string key = 1;
+  Value value = 2;
+}
+
+// Header is attached to every persistent object.
+message Header {
+  string id = 1;
+  string type = 2;
+  int64 created = 3;
+  int64 modified = 4;
+  repeated string categories = 5;
+  repeated string tags = 6;
+  repeated MetadataEntry metadata = 7;
+}
